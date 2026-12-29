@@ -144,7 +144,7 @@ phone:S.phone,code:S.code,setPhone:e=>set({phone:e.target.value}),setCode:e=>set
 isPhone:step==='phone',isCode:step==='code',toCode:()=>set({screen:'signin',step:'code'}),toPhone:()=>set({screen:'signin',step:'phone'}),enter:()=>tab('home'),
 flipLang:()=>set({lang:L?'en':'th'}),
 openProfile:()=>go('profile'),openCredits:()=>go('credits'),openEvents:()=>go('events'),logNew:()=>go('pick'),openAdd:()=>go('add',{qr:'mine'}),openMint:openFriend('mint'),
-next:post(evs[0]),events:evs.map((p,i)=>({...post(p),bg:i===0?Y:C1,fg:i===0?K:W})),news:POSTS.filter(p=>!p.ev).slice(1).map(post),post:post(POSTS.find(p=>p.id===postId)),
+next:{...post(evs[0]),pic:'img/gym.jpg'},events:evs.map((p,i)=>({...post(p),bg:i===0?Y:C1,fg:i===0?K:W})),news:POSTS.filter(p=>!p.ev).slice(1).map(post),post:post(POSTS.find(p=>p.id===postId)),
 inGym:S.ids.filter(i=>FR[i].now).map(fr),others:S.ids.filter(i=>!FR[i].now).map(fr),
 langs:[pill(!!L,'ไทย',()=>set({lang:'th'})),pill(!L,'English',()=>set({lang:'en'}))],
 signOut:()=>set({screen:'signin',step:'phone',stack:[],confirm:null}),

@@ -1,7 +1,7 @@
 const T = {credits:['Photo credits','เครดิตภาพ'],mock:['Demo. Not an official Play Fitness app.','เดโม ไม่ใช่แอปทางการของ Play Fitness'],
 signin:['Sign in','เข้าสู่ระบบ'],phoneHint:['Your phone number','เบอร์โทรศัพท์ของคุณ'],sendCode:['Send me a code','ส่งรหัสให้ฉัน'],
 enterCode:['Enter the code','ใส่รหัส'],codeHint:['Sent by SMS to','ส่งทาง SMS ไปที่'],enter:['Enter the gym','เข้ายิม'],changeNumber:['Change number','เปลี่ยนเบอร์'],otherLang:['ภาษาไทย','English'],
-back:['Back','กลับ'],profile:['My profile','โปรไฟล์ของฉัน'],nextEvent:['Next event','กิจกรรมถัดไป'],logWorkout:['Log workout','บันทึกการฝึก'],inGym:['In the gym now','อยู่ที่ยิมตอนนี้'],news:['News','ข่าว'],moreEvents:['More events','กิจกรรมอื่น'],photo:['Profile picture','รูปโปรไฟล์'],addPhoto:['Add picture','เพิ่มรูป'],changePhoto:['Change picture','เปลี่ยนรูป'],library:['Choose from my photos','เลือกจากรูปของฉัน'],camera:['Take a photo','ถ่ายรูป'],removePhoto:['Remove picture','ลบรูป'],cancel:['Cancel','ยกเลิก'],allEvents:['All events','กิจกรรมทั้งหมด'],events:['Events','กิจกรรม'],
+back:['Back','กลับ'],profile:['My profile','โปรไฟล์ของฉัน'],nextEvent:['Next event','กิจกรรมถัดไป'],logWorkout:['Log workout','บันทึกการฝึก'],inGym:['In the gym now','อยู่ที่ยิมตอนนี้'],news:['News','ข่าว'],moreEvents:['More events','กิจกรรมอื่น'],photo:['Profile picture','รูปโปรไฟล์'],addPhoto:['Add picture','เพิ่มรูป'],changePhoto:['Change picture','เปลี่ยนรูป'],library:['Choose from my photos','เลือกจากรูปของฉัน'],camera:['Take a photo','ถ่ายรูป'],removePhoto:['Remove picture','ลบรูป'],cancel:['Cancel','ยกเลิก'],upNow:['Up now','กำลังแข่ง'],ranking:['Live ranking','อันดับสด'],seeLive:['See the live ranking','ดูอันดับสด'],coming:['Coming up','เร็วๆ นี้'],allEvents:['All events','กิจกรรมทั้งหมด'],events:['Events','กิจกรรม'],
 name:['Name','ชื่อ'],language:['Language','ภาษา'],signOut:['Sign out','ออกจากระบบ'],del:['Delete account','ลบบัญชี'],delSure:['Tap again to delete everything','แตะอีกครั้งเพื่อลบทั้งหมด'],
 home:['Home','หน้าแรก'],log:['Log','บันทึก'],progress:['My progress','ผลของฉัน'],ladder:['Ladder board','อันดับ'],friends:['Friends','เพื่อน'],
 choose:['Choose exercise','เลือกท่า'],newPR:['New PR','PR ใหม่'],fewer:['Fewer reps','ลดจำนวนครั้ง'],moreReps:['More reps','เพิ่มจำนวนครั้ง'],addSet:['Add set','เพิ่มเซต'],save:['Save','บันทึก'],removeSet:['Remove set','ลบเซต'],delLog:['Delete','ลบ'],
@@ -21,20 +21,20 @@ const HIST = [{d:28,items:[{x:'squat',s:[12,10,8],k:[60,65,70]},{x:'pull',s:[8,6
 const EARLY = {1:58,3:66,5:70,7:52,9:61,12:74,14:48,16:69,18:55,20:63};
 const WD = [['Mon','จ.'],['Tue','อ.'],['Wed','พ.'],['Thu','พฤ.'],['Fri','ศ.'],['Sat','ส.'],['Sun','อา.']];
 const FR = {
-mint:{name:'Mint',reps:431,days:5,now:'squat',ago:10,pr:{squat:55,bench:30,dead:70,pull:7,push:25}},
-bank:{name:'Bank',reps:344,days:4,now:'dead',ago:25,pr:{squat:100,bench:80,dead:120,pull:11,push:20}},
+mint:{name:'Mint',reps:431,days:5,now:'squat',ago:10,pr:{squat:55,bench:30,dead:70,pull:15,push:25}},
+bank:{name:'Bank',reps:344,days:4,now:'dead',ago:25,pr:{squat:100,bench:80,dead:120,pull:14,push:20}},
 fern:{name:'Fern',reps:262,days:3,last:['Yesterday','เมื่อวาน'],pr:{squat:50,bench:27.5,dead:65,pull:4,push:18}},
-non:{name:'Non',reps:187,days:2,last:['Saturday','วันเสาร์'],pr:{squat:85,bench:62.5,dead:110,pull:8,push:24}},
-jane:{name:'Jane',reps:301,days:4,last:['Today','วันนี้'],pr:{squat:52.5,bench:30,dead:60,pull:5,push:19}}};
+non:{name:'Non',reps:187,days:2,last:['Saturday','วันเสาร์'],pr:{squat:85,bench:62.5,dead:110,pull:9,push:24}},
+jane:{name:'Jane',reps:301,days:4,last:['Today','วันนี้'],pr:{squat:52.5,bench:30,dead:60,pull:12,push:19}}};
 const GYM = [['Golf',612],['Ploy',548],['Arm',402],['Tor',231]];
 const PIC = Object.fromEntries(['pullup','whey','squat','pizza','bike','friend','hours','classes','dumbbells','mint','beam','bank','non','fern','golf','ploy','arm','jane'].map(k=>[k,'img/'+k+'.jpg']));
 const DET=['Details','รายละเอียด'], WHERE=['Where','สถานที่'], PRICE=['Price','ค่าสมัคร'], SPOTS=['Spots','จำนวนที่'], SIGN=['Sign up','สมัคร'], TIME=['Time','เวลา'];
 const DESK=['At the front desk','ที่เคาน์เตอร์'];
 const POSTS = [
-{id:'pullup',pic:'pullup',ev:1,day:'09',mon:['Jan','ม.ค.'],title:['Monthly pull\u2060-\u2060up contest','แข่งพูลอัพ ประจำเดือน'],when:['Saturday, 17:00','วันเสาร์ 17:00 น.'],short:['Win 3 months of membership. 18 of 24 spots taken.','ชิงสมาชิกฟรี 3 เดือน สมัครแล้ว 18 จาก 24 ที่'],spots:['18 of 24 spots taken','สมัครแล้ว 18 จาก 24 ที่'],
+{id:'pullup',pic:'pullup',ev:1,live:1,day:['Live','สด'],mon:['now','ตอนนี้'],title:['Monthly pull\u2060-\u2060up contest','แข่งพูลอัพ ประจำเดือน'],when:['Since 17:00','ตั้งแต่ 17:00 น.'],short:['Golf leads with 21 reps. Arm is up now.','Golf นำอยู่ที่ 21 ครั้ง ตอนนี้ถึงคิว Arm'],spots:['Golf leads with 21 reps','Golf นำอยู่ที่ 21 ครั้ง'],
 body:['One set, as many clean pull-ups as you can. Your count goes up live on the big screen by the free weights, so bring people to cheer.','หนึ่งเซต ทำพูลอัพให้ได้มากที่สุด จำนวนครั้งจะขึ้นสดบนจอใหญ่ข้างโซนฟรีเวท ชวนเพื่อนมาเชียร์ได้เลย'],
-parts:[{h:DET,w:84,rows:[[WHERE,['Free weights area','โซนฟรีเวท']],[PRICE,['Free for members, 150 baht for guests','สมาชิกฟรี บุคคลทั่วไป 150 บาท']],[SPOTS,['18 of 24 taken','สมัครแล้ว 18 จาก 24 ที่']],[SIGN,['At the front desk, before Friday 8 January','ที่เคาน์เตอร์ ก่อนวันศุกร์ที่ 8 มกราคม']]]},
-{h:['On the day','กำหนดการ'],w:84,rows:[['16:30',['Check in and warm up','ลงทะเบียนและวอร์มอัพ']],['17:00',['Women','รุ่นหญิง']],['17:45',['Men','รุ่นชาย']],['18:30',['Prizes and photos','มอบรางวัลและถ่ายรูป']]]},
+parts:[{h:DET,w:84,rows:[[WHERE,['Free weights area','โซนฟรีเวท']],[PRICE,['Free for members, 150 baht for guests','สมาชิกฟรี บุคคลทั่วไป 150 บาท']],[SPOTS,['18 of 24 taken','สมัครแล้ว 18 จาก 24 ที่']],[SIGN,['Closed, the contest has started','ปิดรับสมัครแล้ว การแข่งเริ่มแล้ว']]]},
+{h:['On the day','กำหนดการ'],w:84,rows:[['16:30',['Check in and warm up','ลงทะเบียนและวอร์มอัพ']],['17:00',['First group','กลุ่มแรก']],['17:45',['Second group','กลุ่มที่สอง']],['18:30',['Prizes and photos','มอบรางวัลและถ่ายรูป']]]},
 {h:['Prizes','รางวัล'],w:84,rows:[['1',['3 months of membership','สมาชิกฟรี 3 เดือน']],['2',['1 month of membership','สมาชิกฟรี 1 เดือน']],['3',['Play Fitness T-shirt','เสื้อยืด Play Fitness']]]},
 {h:['Rules','กติกา'],w:84,rows:[['1',['Start from a dead hang, arms straight','เริ่มจากท่าห้อยตัว แขนเหยียดตรง']],['2',['Chin over the bar on every rep','คางต้องพ้นบาร์ทุกครั้ง']],['3',['No swinging or kicking','ห้ามเหวี่ยงตัวหรือเตะขา']]]}]},
 {id:'whey',pic:'whey',ev:1,by:'Khun Whey',day:'13',mon:['Jan','ม.ค.'],title:['Free whey tasting','ชิมเวย์ฟรี'],when:['Wednesday, 17:00','วันพุธ 17:00 น.'],short:['Try 4 flavours after your workout.','ชิมฟรี 4 รสหลังออกกำลังกาย'],spots:['200 free shakes','แจกฟรี 200 แก้ว'],
@@ -69,17 +69,21 @@ parts:[{h:['Weekly timetable','ตารางประจำสัปดาห�
 {id:'dumbbells',pic:'dumbbells',title:['New dumbbells up to 50 kg','ดัมเบลใหม่ถึง 50 กก.'],when:['26 Dec, 11:05','26 ธ.ค. 11:05 น.'],short:['A second full set is on the floor.','เพิ่มชุดใหม่อีกหนึ่งชุด'],
 body:['A second full set is on the floor, so there is less waiting at peak time. The heaviest pair went up from 40 to 50 kg.','เพิ่มดัมเบลอีกหนึ่งชุดเต็ม ช่วงคนเยอะไม่ต้องรอนาน และคู่ที่หนักที่สุดเพิ่มจาก 40 เป็น 50 กก.'],
 parts:[{h:['What’s new','มีอะไรใหม่'],w:110,rows:[['2.5–20 kg',['Two more pairs of each','เพิ่มขนาดละ 2 คู่']],['22.5–40 kg',['One more pair of each','เพิ่มขนาดละ 1 คู่']],['42.5–50 kg',['New, one pair of each','ใหม่ ขนาดละ 1 คู่']]]}]}];
-const IC = {home:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',log:'M5 4h14v16H5zM9 9h6M9 13h6',progress:'M3 17l6-7 4 4 8-9M15 5h6v6',ladder:'M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10',friends:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.800 3.500 5.500'};
+const IC = {home:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',log:'M5 4h14v16H5zM9 9h6M9 13h6',progress:'M3 17l6-7 4 4 8-9M15 5h6v6',events:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',ladder:'M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10',friends:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.800 3.500 5.500'};
 const Y='#FFC650',K='#0B0A07',C1='#1A1814',C2='#2C2921',G='#ACA698',W='#FFFFFF';
 const sum = a => a.reduce((x,y)=>x+y,0);
+// Sample contest: these have finished, and Arm is on the bar.
+const DONE=[['Golf',21],['Ploy',17],['Mint',15],['Bank',14],['Jane',12],['Non',9]], UP=['Arm',18];
 class Component extends DCLogic {
-state = {screen:null,stack:[],lang:null,hist:HIST,ids:['mint','bank','fern','non'],phone:'081 234 5678',code:'482916',toast:null,confirm:null,fresh:[]};
+state = {screen:null,stack:[],lang:null,hist:HIST,ids:['mint','bank','fern','non'],phone:'081 234 5678',code:'482916',toast:null,confirm:null,fresh:[],c:9};
+componentDidMount(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;this.tm=setInterval(()=>{const s=this.state;if((s.screen==='post'?s.post==='pullup':!s.screen&&this.props.start==='event')&&s.c<=UP[1])this.setState({c:s.c+1});},1100);}
+componentWillUnmount(){clearInterval(this.tm);}
 renderVals() {
 const start=this.props.start||'signin';
 let S=this.state;
 if(start==='saved'&&!S.screen)S={...S,screen:'log',fresh:['bench'],hist:[{d:28,items:[{x:'bench',s:[10,12,13],k:[50,55,60]},...HIST[0].items]},...HIST.slice(1)],toast:{a:'New PR Bench press 60\u00a0kg\u00a0×\u00a013',b:'You passed Fern. Now #3 among friends.'}};
 const FIRST={code:'signin',gym:'ladder',scan:'add',event:'post',newspost:'post',newsclasses:'post',whey:'post',pizza:'post',photosheet:'profile',photo:'profile'};
-const photo=S.photo!==undefined?S.photo:(['signin','profile','photosheet'].includes(start)?null:PIC.beam);
+const photo=S.photo!==undefined?S.photo:PIC.beam;
 const face=(name,pic)=>({pic:pic||'',hasPic:!!pic,noPic:!pic,ini:name[0]});
 const sheet=S.sheet!==undefined?S.sheet:start==='photosheet';
 const screen=S.screen||FIRST[start]||start;
@@ -94,7 +98,7 @@ const xn=k=>X[k][L];
 const set=o=>this.setState(o);
 const go=(s,o)=>set({toast:null,confirm:null,sheet:false,...(o||{}),stack:[...S.stack,screen],screen:s});
 const tab=s=>set({toast:null,confirm:null,sheet:false,stack:[],screen:s});
-const HOMEOF={events:'home',post:'home',profile:'home',credits:'home',pick:'log',sets:'log',friend:'friends',add:'friends'};
+const HOMEOF={ladder:'events',post:POSTS.find(p=>p.id===postId).ev?'events':'home',profile:'home',credits:'home',pick:'log',sets:'log',friend:'friends',add:'friends'};
 const back=()=>{const st=S.stack.slice();const p=st.pop()||HOMEOF[screen]||'home';set({toast:null,confirm:null,stack:st,screen:p});};
 // numbers
 const tot=d=>sum(d.items.map(i=>sum(i.s)));
@@ -106,7 +110,7 @@ const list=people(N.wk,scope), my=list.findIndex(p=>p.me), top=list[0].reps, abo
 const gap=above?above.reps-N.wk+1:0;
 const dm=d=>d+(L?' ธ.ค.':' Dec');
 const openFriend=id=>()=>go('friend',{friend:id});
-const post=p=>{const w=x=>x[L];return{title:w(p.title),when:w(p.when),short:w(p.short),spots:p.spots?w(p.spots):'',day:p.day,mon:p.mon&&w(p.mon),isEvent:!!p.ev,hasBy:!!p.by,by:p.by?(L?'สนับสนุนโดย '+p.by:'With '+p.by):'',isNews:!p.ev,body:w(p.body),pic:PIC[p.pic],bg:p.ev?Y:K,fg:p.ev?K:W,pb:p.ev?'22px':'0px',pt:p.ev?'22px':'14px',parts:p.parts.map(q=>({h:w(q.h),w:q.w+'px',rows:q.rows.map(z=>({a:Array.isArray(z[0])?w(z[0]):z[0],b:Array.isArray(z[1])?w(z[1]):z[1]}))})),open:()=>go('post',{post:p.id})};};
+const post=p=>{const w=x=>x[L];return{title:w(p.title),when:w(p.when),short:w(p.short),spots:p.spots?w(p.spots):'',day:Array.isArray(p.day)?w(p.day):p.day,df:p.live?'38px':'68px',big:p.live?'80px':'92px',live:!!p.live,mon:p.mon&&w(p.mon),isEvent:!!p.ev,hasBy:!!p.by,by:p.by?(L?'สนับสนุนโดย '+p.by:'With '+p.by):'',isNews:!p.ev,body:w(p.body),pic:PIC[p.pic],bg:p.ev?Y:K,fg:p.ev?K:W,pb:p.ev?'22px':'0px',pt:p.ev?'22px':'14px',parts:p.parts.map(q=>({h:w(q.h),w:q.w+'px',rows:q.rows.map(z=>({a:Array.isArray(z[0])?w(z[0]):z[0],b:Array.isArray(z[1])?w(z[1]):z[1]}))})),open:()=>go('post',{post:p.id,c:9})};};
 const evs=POSTS.filter(p=>p.ev);
 const fr=id=>{const f=FR[id];return{...face(f.name,PIC[id]),name:f.name,doing:f.now?xn(f.now):'',ago:f.ago?(L?f.ago+' นาทีที่แล้ว':f.ago+' min ago'):'',last:f.last?f.last[L]:'',open:openFriend(id)};};
 // set logger
@@ -138,10 +142,15 @@ const wd=d=>WD[d%7][L]; // 28 Dec 2026 is a Monday
 const weekD=[22,23,24,25,26,27,28], mx=Math.max(...weekD.map(d=>N.by[d]||0),1);
 const td=S.hist.find(d=>d.d===28)||{d:28,items:[]};
 const gd=Object.keys(N.by).filter(k=>N.by[k]>0);
+const fin=S.c>UP[1], count=Math.min(S.c,UP[1]);
+const board=[...DONE,...(fin?[UP]:[])].sort((a,b)=>b[1]-a[1]);
+const ahead=board.filter(p=>p[1]>=count&&p[0]!==UP[0]).pop();
+const contest={...face(UP[0],PIC.arm),name:UP[0],count,note:fin?(L?'จบที่อันดับ ':'Finishes #')+(board.findIndex(p=>p[0]===UP[0])+1):(L?'อีก '+(ahead[1]-count+1)+' ครั้ง แซง '+ahead[0]:(ahead[1]-count+1)+' more to beat '+ahead[0]),
+ rows:board.map((p,i)=>{const id=p[0].toLowerCase(),on=p[0]===UP[0];return{...face(p[0],PIC[id]),n:i+1,name:p[0],reps:p[1],w:Math.round(52+48*p[1]/board[0][1])+'%',bg:on?Y:C2,fg:on?K:W,rankColor:on?Y:G,open:S.ids.includes(id)?openFriend(id):()=>{}};})};
 const cells=[{n:'',bg:'transparent',fg:W}];for(let i=1;i<=31;i++){const g=N.by[i]>0;cells.push({n:i,bg:g?Y:i>28?'transparent':C1,fg:g?K:G});}
 const f=FR[fid];
 const cmp=(label,a,b)=>({label,me:a,them:b,mc:a>=b?Y:G,tc:b>=a?W:G});
-const TB=['home','log','progress','ladder','friends'];
+const TB=['home','events','log','progress','friends'];
 const noTabs=['signin','sets','lock'].includes(screen);
 const curTab=HOMEOF[screen]||screen;
 const is={};['signin','home','events','post','profile','log','pick','sets','progress','ladder','friends','friend','add','lock','credits'].forEach(k=>{is[k]=k===screen;});
@@ -151,8 +160,8 @@ later:evs.slice(1).map(post),topNews:post(POSTS.find(p=>!p.ev)),dl:L?1.4:1.08,ro
 phone:S.phone,code:S.code,setPhone:e=>set({phone:e.target.value}),setCode:e=>set({code:e.target.value.replace(/[^0-9]/g,'')}),
 isPhone:step==='phone',isCode:step==='code',toCode:()=>set({screen:'signin',step:'code'}),toPhone:()=>set({screen:'signin',step:'phone'}),enter:()=>tab('home'),
 flipLang:()=>set({lang:L?'en':'th'}),
-openProfile:()=>go('profile'),openCredits:()=>go('credits'),openEvents:()=>go('events'),logNew:()=>go('pick'),openAdd:()=>go('add',{qr:'mine'}),openMint:openFriend('mint'),
-next:{...post(evs[0]),pic:'img/gym-floor.jpg'},events:evs.map((p,i)=>({...post(p),bg:i===0?Y:C1,fg:i===0?K:W})),news:POSTS.filter(p=>!p.ev).slice(1).map(post),post:post(POSTS.find(p=>p.id===postId)),
+openProfile:()=>go('profile'),openCredits:()=>go('credits'),openEvents:()=>tab('events'),openLadder:()=>go('ladder'),logNew:()=>go('pick'),openAdd:()=>go('add',{qr:'mine'}),openMint:openFriend('mint'),
+next:{...post(evs[0]),pic:'img/gym-floor.jpg'},events:evs.map((p,i)=>({...post(p),bg:i===0?Y:C1,fg:i===0?K:W,head:i===1})),live:contest,news:POSTS.filter(p=>!p.ev).slice(1).map(post),post:post(POSTS.find(p=>p.id===postId)),
 inGym:S.ids.filter(i=>FR[i].now).map(fr),others:S.ids.filter(i=>!FR[i].now).map(fr),
 langs:[pill(!!L,'ไทย',()=>set({lang:'th'})),pill(!L,'English',()=>set({lang:'en'}))],
 signOut:()=>set({screen:'signin',step:'phone',stack:[],confirm:null}),

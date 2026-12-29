@@ -115,7 +115,7 @@ const save=()=>{let h=S.hist.map(d=>({...d,items:d.items.slice()}));
  else{let d=h.find(q=>q.d===28);if(!d){d={d:28,items:[]};h=[d,...h];}d.items.unshift({x:cx,s:sets});}
  const M=calc(h),b=people(N.wk,'friends').findIndex(p=>p.me),after=people(M.wk,'friends'),a=after.findIndex(p=>p.me);
  const pr=M.pr[cx].r>base&&Math.max(...sets)>base;
- const A=pr?t.newPR+' '+xn(cx)+' '+M.pr[cx].r:(L?'บันทึกแล้ว':'Saved');
+ const A=pr?t.newPR+' '+xn(cx)+' '+M.pr[cx].r+'\u00a0'+t.reps:(L?'บันทึกแล้ว':'Saved');
  const B=a<b?(L?'แซง '+after[a+1].name+' แล้ว ตอนนี้อันดับ '+(a+1)+' ในกลุ่มเพื่อน':'You passed '+after[a+1].name+'. Now #'+(a+1)+' among friends.'):(editing?'':(L?'เพื่อนๆ รู้แล้วว่าคุณอยู่ที่ยิม':'Your friends know you are at the gym.'));
  set({hist:h,screen:'log',stack:[],sets:null,x:null,act:0,edit:null,confirm:null,toast:{a:A,b:B},fresh:pr?[...S.fresh,cx]:S.fresh});};
 const pickPhoto=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const rd=new FileReader();
@@ -151,7 +151,7 @@ signOut:()=>set({screen:'signin',step:'phone',stack:[],confirm:null}),
 askDelete:()=>S.confirm==='del'?set({screen:'signin',step:'phone',stack:[],confirm:null}):set({confirm:'del'}),deleteLabel:S.confirm==='del'?t.delSure:t.del,
 days:S.hist.map(d=>({n:d.d,color:d.d===28?Y:W,wd:d.d===28?(L?'วันนี้':'Today'):wd(d.d),total:tot(d)+' '+t.reps,items:d.items.map((i,k)=>({name:xn(i.x),aria:xn(i.x)+' '+i.s.join(', '),sets:i.s,open:()=>go('sets',{x:i.x,sets:i.s.slice(),act:0,edit:{d:d.d,i:k}})}))})),
 exercises:Object.keys(X).map(k=>({name:xn(k),pr:N.pr[k].r,pick:()=>go('sets',{x:k,sets:[10],act:0,edit:null})})),
-cur:{name:xn(cx),reps:sets[act],setLabel:(L?'เซต ':'Set ')+(act+1),isPR,notPR:!isPR,prText:(L?'PR ของคุณ ':'Your PR ')+base,sets:sets.map((r,i)=>({r,on:i===act,aria:(L?'เซต ':'Set ')+(i+1)+', '+r,bg:i===act?Y:C2,fg:i===act?K:W,pick:()=>put(sets,i)}))},
+cur:{name:xn(cx),reps:sets[act],setLabel:(L?'จำนวนครั้ง เซต ':'Reps in set ')+(act+1),isPR,notPR:!isPR,prText:(L?'PR ของคุณ ':'Your PR ')+base+' '+t.reps,sets:sets.map((r,i)=>({r,on:i===act,aria:(L?'เซต ':'Set ')+(i+1)+', '+r,bg:i===act?Y:C2,fg:i===act?K:W,pick:()=>put(sets,i)}))},
 minus:()=>put(sets.map((r,i)=>i===act?Math.max(1,r-1):r),act),plus:()=>put(sets.map((r,i)=>i===act?Math.min(99,r+1):r),act),
 addSet:()=>put([...sets,sets[sets.length-1]],sets.length),save,removeSet,removeLabel:sets.length>1?t.removeSet:t.delLog,
 today:{total:tot(td),items:td.items.map(i=>({name:xn(i.x),sets:i.s.slice(0,4)}))},
@@ -161,7 +161,7 @@ prs:Object.keys(X).map(k=>({r:N.pr[k].r,name:xn(k),date:dm(N.pr[k].d),bg:S.fresh
 scopes:[pill(scope==='friends',t.friends,()=>set({scope:'friends'})),pill(scope==='gym',t.gym,()=>set({scope:'gym'}))],
 rank:{n:my+1,text:above?(L?'อีก '+gap+' ครั้ง แซง '+above.name:gap+' reps to pass '+above.name):(L?'คุณอยู่อันดับหนึ่ง':'You are on top')},
 rungs:list.map((p,i)=>({...face(p.me?'Beam':p.name,p.me?photo:PIC[p.name.toLowerCase()]),n:i+1,name:p.name,reps:p.reps,w:Math.round(52+48*p.reps/top)+'%',bg:p.me?Y:C2,fg:p.me?K:W,rankColor:p.me?Y:G,open:p.me?()=>tab('progress'):p.id?openFriend(p.id):()=>{}})),
-vs:{me:N.wk,them:f.reps,name:f.name,rows:[cmp(t.gymDaysCap,weekD.filter(d=>N.by[d]).length,f.days),...Object.keys(f.pr).map(k=>cmp('PR '+xn(k),N.pr[k].r,f.pr[k]))]},
+vs:{me:N.wk,them:f.reps,name:f.name,rows:[cmp(t.gymDaysCap,weekD.filter(d=>N.by[d]).length,f.days),...Object.keys(f.pr).map(k=>cmp('PR '+xn(k)+' ('+t.reps+')',N.pr[k].r,f.pr[k]))]},
 askRemove:()=>S.confirm==='rm'?set({ids:S.ids.filter(i=>i!==fid),screen:'friends',stack:[],confirm:null,toast:{a:L?'ลบเพื่อนแล้ว':'Friend removed',b:f.name}}):set({confirm:'rm'}),removeFriendLabel:S.confirm==='rm'?t.removeSure:t.remove,
 qrMine:qr==='mine',qrScan:qr==='scan',qrTabs:[pill(qr==='mine',t.myCode,()=>set({qr:'mine'})),pill(qr==='scan',t.scan,()=>set({qr:'scan'}))],
 scan:()=>set({ids:S.ids.includes('jane')?S.ids:[...S.ids,'jane'],screen:'friends',stack:[],toast:{a:L?'เพิ่ม Jane แล้ว':'Jane added',b:L?'ตอนนี้เห็นผลของกันและกันได้แล้ว':'You can now see each other’s progress.'}}),

@@ -30,13 +30,13 @@ a:focus-visible{outline:4px solid #fff}
 <h1 style="margin:0;font-style:italic;font-weight:900;text-transform:uppercase;font-size:76px;line-height:1.1">Monthly <span style="white-space:nowrap">pull-up</span> contest</h1>
 <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding-top:22px;margin-left:-60px"><sc-for list="{{rows}}" as="r"><div style="display:flex;align-items:center;gap:24px"><span style="width:60px;text-align:right;font-style:italic;font-weight:900;text-transform:uppercase;font-size:48px;color:#ACA698">{{r.n}}</span><img src="{{r.pic}}" alt="" style="flex:none;display:block;width:94px;height:78px;object-fit:cover;object-position:50% 25%;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);margin:0 -26px 0 -8px"><div style="flex:1"><div style="width:{{r.w}};height:74px;box-sizing:border-box;padding:0 48px;background:{{r.bg}};color:{{r.fg}};clip-path:polygon(24px 0,100% 0,calc(100% - 24px) 100%,0 100%);display:flex;align-items:center;justify-content:space-between"><span style="font-size:40px;font-weight:600">{{r.name}}</span><span style="font-style:italic;font-weight:900;text-transform:uppercase;font-size:56px">{{r.reps}}</span></div></div></div></sc-for></div>
 <div style="font-size:36px;margin-left:-100px"><span style="color:#ACA698">Up next</span> <b style="font-weight:600;padding-left:12px">{{nextUp}}</b></div></div>
-<div style="position:absolute;left:800px;right:0;bottom:0;height:46px;background:#fff;color:#0B0A07;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;gap:36px;font-size:26px;font-weight:600"><span>Demo. Not an official Play Fitness screen.</span><a href="credits.html" style="color:#0B0A07">Photo credits</a></div>
+<div style="position:absolute;left:800px;right:0;bottom:0;height:46px;background:#fff;color:#0B0A07;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;gap:36px;font-size:26px;font-weight:600"><span>Demo. Not an official Play Fitness screen.</span><span>People made with AI.</span></div>
 </div></template>
 <script src="../preact.js"></script>
 <script src="../view.js"></script>
 <script>
 class DCLogic { props = {}; setState(o) { this.state = {...this.state, ...o}; paint(); } }
-const PIC = Object.fromEntries(['Golf','Ploy','Arm','Jane','Mint','Bank','Non','Beam'].map(n => [n, '../img/' + n.toLowerCase() + '.jpg']));
+const PIC = Object.fromEntries(['Golf','Ploy','Arm','Jane','Mint','Bank','Non','Beam'].map(n => [n, '../img/' + n.toLowerCase() + '-ai.jpg']));
 // Sample people and reps: START has finished, LINE is still to go.
 const START=[['Golf',21],['Ploy',17],['Mint',15],['Bank',14],['Jane',12],['Non',9]];
 const LINE=[['Arm',18],['Beam',16]];

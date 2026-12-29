@@ -27,7 +27,9 @@ fern:{name:'Fern',reps:262,days:3,last:['Yesterday','เมื่อวาน'],
 non:{name:'Non',reps:187,days:2,last:['Saturday','วันเสาร์'],pr:{squat:85,bench:62.5,dead:110,pull:9,push:24}},
 jane:{name:'Jane',reps:301,days:4,last:['Today','วันนี้'],pr:{squat:52.5,bench:30,dead:60,pull:12,push:19}}};
 const GYM = [['Golf',612],['Ploy',548],['Arm',402],['Tor',231]];
-const PIC = Object.fromEntries(['pullup','whey','squat','pizza','bike','friend','hours','classes','dumbbells','mint','beam','bank','non','fern','golf','ploy','arm','jane'].map(k=>[k,'img/'+k+'.jpg']));
+// Made with AI: these people do not exist.
+const AI = ['pullup','mint','beam','bank','non','fern','golf','ploy','arm','jane'];
+const PIC = Object.fromEntries(['pullup','whey','squat','pizza','bike','friend','hours','classes','dumbbells','mint','beam','bank','non','fern','golf','ploy','arm','jane'].map(k=>[k,'img/'+k+(AI.includes(k)?'-ai':'')+'.jpg']));
 const DET=['Details','รายละเอียด'], WHERE=['Where','สถานที่'], PRICE=['Price','ค่าสมัคร'], SPOTS=['Spots','จำนวนที่'], SIGN=['Sign up','สมัคร'], TIME=['Time','เวลา'];
 const DESK=['At the front desk','ที่เคาน์เตอร์'];
 const POSTS = [

@@ -17,7 +17,7 @@ const LIFT = {squat:60,bench:50,dead:80,row:40,press:25};
 const PR = {squat:[8,9,80],bench:[8,18,60],dead:[5,16,100],pull:[9,18],push:[22,12],row:[10,12,50],lunge:[14,23],press:[8,14,35]};
 // A heavier set wins, then more reps at the same weight.
 const score = (r,k) => (k||0)*1000+r;
-const HIST = [{d:28,items:[{x:'squat',s:[12,10,8],k:[60,65,70]},{x:'pull',s:[8,6,5]}]},{d:26,items:[{x:'bench',s:[12,10,9],k:[45,50,52.5]},{x:'push',s:[15,13,12]}]},{d:25,items:[{x:'dead',s:[8,8,6],k:[80,85,90]},{x:'row',s:[12,10,10],k:[40,42.5,42.5]},{x:'pull',s:[5,5]}]},{d:23,items:[{x:'squat',s:[12,12,10],k:[55,60,60]},{x:'lunge',s:[14,12,12]}]}];
+const HIST = [{d:28,items:[{x:'squat',s:[12,10,8],k:[60,65,70]},{x:'pull',s:[8,6,5]}]},{d:26,items:[{x:'bench',s:[12,10,9],k:[45,50,52.5]},{x:'push',s:[15,13,12]}]},{d:25,items:[{x:'dead',s:[8,8,6],k:[80,85,90]},{x:'row',s:[12,10,10],k:[40,45,45]},{x:'pull',s:[5,5]}]},{d:23,items:[{x:'squat',s:[12,12,10],k:[55,60,60]},{x:'lunge',s:[14,12,12]}]}];
 const EARLY = {1:58,3:66,5:70,7:52,9:61,12:74,14:48,16:69,18:55,20:63};
 const WD = [['Mon','จ.'],['Tue','อ.'],['Wed','พ.'],['Thu','พฤ.'],['Fri','ศ.'],['Sat','ส.'],['Sun','อา.']];
 const FR = {
@@ -77,7 +77,7 @@ state = {screen:null,stack:[],lang:null,hist:HIST,ids:['mint','bank','fern','non
 renderVals() {
 const start=this.props.start||'signin';
 let S=this.state;
-if(start==='saved'&&!S.screen)S={...S,screen:'log',fresh:['bench'],hist:[{d:28,items:[{x:'bench',s:[10,12,13],k:[50,55,60]},...HIST[0].items]},...HIST.slice(1)],toast:{a:'New PR Bench press 13',b:'You passed Fern. Now #3 among friends.'}};
+if(start==='saved'&&!S.screen)S={...S,screen:'log',fresh:['bench'],hist:[{d:28,items:[{x:'bench',s:[10,12,13],k:[50,55,60]},...HIST[0].items]},...HIST.slice(1)],toast:{a:'New PR Bench press 60\u00a0kg\u00a0×\u00a013',b:'You passed Fern. Now #3 among friends.'}};
 const FIRST={code:'signin',gym:'ladder',scan:'add',event:'post',newspost:'post',newsclasses:'post',whey:'post',pizza:'post',photosheet:'profile',photo:'profile'};
 const photo=S.photo!==undefined?S.photo:(['signin','profile','photosheet'].includes(start)?null:PIC.beam);
 const face=(name,pic)=>({pic:pic||'',hasPic:!!pic,noPic:!pic,ini:name[0]});

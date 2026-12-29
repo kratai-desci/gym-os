@@ -5,22 +5,27 @@ back:['Back','กลับ'],profile:['My profile','โปรไฟล์ขอ�
 name:['Name','ชื่อ'],language:['Language','ภาษา'],signOut:['Sign out','ออกจากระบบ'],del:['Delete account','ลบบัญชี'],delSure:['Tap again to delete everything','แตะอีกครั้งเพื่อลบทั้งหมด'],
 home:['Home','หน้าแรก'],log:['Log','บันทึก'],progress:['My progress','ผลของฉัน'],ladder:['Ladder board','อันดับ'],friends:['Friends','เพื่อน'],
 choose:['Choose exercise','เลือกท่า'],newPR:['New PR','PR ใหม่'],fewer:['Fewer reps','ลดจำนวนครั้ง'],moreReps:['More reps','เพิ่มจำนวนครั้ง'],addSet:['Add set','เพิ่มเซต'],save:['Save','บันทึก'],removeSet:['Remove set','ลบเซต'],delLog:['Delete','ลบ'],
-repsToday:['reps today','ครั้งวันนี้'],reps:['reps','ครั้ง'],week:['My week','สัปดาห์นี้'],month:['My month','เดือนนี้'],gymDays:['gym days','วันที่มายิม'],gymDaysCap:['Gym days','วันที่มายิม'],prMeans:['Most reps in one set','จำนวนครั้งสูงสุดในหนึ่งเซต'],
+repsToday:['reps today','ครั้งวันนี้'],reps:['reps','ครั้ง'],week:['My week','สัปดาห์นี้'],month:['My month','เดือนนี้'],gymDays:['gym days','วันที่มายิม'],gymDaysCap:['Gym days','วันที่มายิม'],prMeans:['Your best set','เซตที่ดีที่สุด'],kg:['kg','กก.'],kgReps:['kg × reps','กก. × ครั้ง'],lessKg:['Less weight','ลดน้ำหนัก'],moreKg:['More weight','เพิ่มน้ำหนัก'],
 last7:['Reps, last 7 days','จำนวนครั้ง 7 วันล่าสุด'],gym:['Whole gym','ทั้งยิม'],addFriend:['Add friend','เพิ่มเพื่อน'],everyone:['Everyone else','เพื่อนคนอื่น'],you:['You','คุณ'],
 remove:['Remove friend','ลบเพื่อน'],removeSure:['Tap again to remove','แตะอีกครั้งเพื่อลบ'],myCode:['My code','โค้ดของฉัน'],scan:['Scan','สแกน'],qrHint:['Let your friend scan this to add you','ให้เพื่อนสแกนโค้ดนี้เพื่อเพิ่มคุณ'],scanHint:["Point the camera at your friend's code",'หันกล้องไปที่โค้ดของเพื่อน'],
 lockDate:['Monday 28 December','จันทร์ 28 ธันวาคม'],pushTitle:['Mint is at the gym','Mint อยู่ที่ยิม'],pushBody:['Just logged squats. Want to join?','เพิ่งบันทึกสควอท ไปด้วยกันไหม?']
 };
 const X = {squat:['Squat','สควอท'],bench:['Bench press','เบนช์เพรส'],dead:['Deadlift','เดดลิฟต์'],pull:['Pull-up','พูลอัพ'],push:['Push-up','วิดพื้น'],row:['Barbell row','บาร์เบลโรว์'],lunge:['Lunge','ลันจ์'],press:['Shoulder press','โชลเดอร์เพรส']};
-const PR = {squat:[15,9],bench:[12,26],dead:[10,16],pull:[9,18],push:[22,12],row:[12,25],lunge:[14,23],press:[11,14]};
-const HIST = [{d:28,items:[{x:'squat',s:[12,10,8]},{x:'pull',s:[8,6,5]}]},{d:26,items:[{x:'bench',s:[12,10,9]},{x:'push',s:[15,13,12]}]},{d:25,items:[{x:'dead',s:[8,8,6]},{x:'row',s:[12,10,10]},{x:'pull',s:[5,5]}]},{d:23,items:[{x:'squat',s:[12,12,10]},{x:'lunge',s:[14,12,12]}]}];
+// Lifts are logged as kg and reps; the rest are bodyweight, reps only. LIFT is the weight a new log starts at.
+const LIFT = {squat:60,bench:50,dead:80,row:40,press:25};
+// Best set: [reps, day in December, kg]
+const PR = {squat:[8,9,80],bench:[8,18,60],dead:[5,16,100],pull:[9,18],push:[22,12],row:[10,12,50],lunge:[14,23],press:[8,14,35]};
+// A heavier set wins, then more reps at the same weight.
+const score = (r,k) => (k||0)*1000+r;
+const HIST = [{d:28,items:[{x:'squat',s:[12,10,8],k:[60,65,70]},{x:'pull',s:[8,6,5]}]},{d:26,items:[{x:'bench',s:[12,10,9],k:[45,50,52.5]},{x:'push',s:[15,13,12]}]},{d:25,items:[{x:'dead',s:[8,8,6],k:[80,85,90]},{x:'row',s:[12,10,10],k:[40,42.5,42.5]},{x:'pull',s:[5,5]}]},{d:23,items:[{x:'squat',s:[12,12,10],k:[55,60,60]},{x:'lunge',s:[14,12,12]}]}];
 const EARLY = {1:58,3:66,5:70,7:52,9:61,12:74,14:48,16:69,18:55,20:63};
 const WD = [['Mon','จ.'],['Tue','อ.'],['Wed','พ.'],['Thu','พฤ.'],['Fri','ศ.'],['Sat','ส.'],['Sun','อา.']];
 const FR = {
-mint:{name:'Mint',reps:431,days:5,now:'squat',ago:10,pr:{squat:18,bench:10,dead:9,pull:7,push:25}},
-bank:{name:'Bank',reps:344,days:4,now:'dead',ago:25,pr:{squat:14,bench:15,dead:12,pull:11,push:20}},
-fern:{name:'Fern',reps:262,days:3,last:['Yesterday','เมื่อวาน'],pr:{squat:16,bench:9,dead:8,pull:4,push:18}},
-non:{name:'Non',reps:187,days:2,last:['Saturday','วันเสาร์'],pr:{squat:12,bench:13,dead:10,pull:8,push:24}},
-jane:{name:'Jane',reps:301,days:4,last:['Today','วันนี้'],pr:{squat:17,bench:8,dead:11,pull:5,push:19}}};
+mint:{name:'Mint',reps:431,days:5,now:'squat',ago:10,pr:{squat:55,bench:30,dead:70,pull:7,push:25}},
+bank:{name:'Bank',reps:344,days:4,now:'dead',ago:25,pr:{squat:100,bench:80,dead:120,pull:11,push:20}},
+fern:{name:'Fern',reps:262,days:3,last:['Yesterday','เมื่อวาน'],pr:{squat:50,bench:27.5,dead:65,pull:4,push:18}},
+non:{name:'Non',reps:187,days:2,last:['Saturday','วันเสาร์'],pr:{squat:85,bench:62.5,dead:110,pull:8,push:24}},
+jane:{name:'Jane',reps:301,days:4,last:['Today','วันนี้'],pr:{squat:52.5,bench:30,dead:60,pull:5,push:19}}};
 const GYM = [['Golf',612],['Ploy',548],['Arm',402],['Tor',231]];
 const PIC = Object.fromEntries(['pullup','whey','squat','pizza','bike','friend','hours','classes','dumbbells','mint','beam','bank','non','fern','golf','ploy','arm','jane'].map(k=>[k,'img/'+k+'.jpg']));
 const DET=['Details','รายละเอียด'], WHERE=['Where','สถานที่'], PRICE=['Price','ค่าสมัคร'], SPOTS=['Spots','จำนวนที่'], SIGN=['Sign up','สมัคร'], TIME=['Time','เวลา'];
@@ -72,7 +77,7 @@ state = {screen:null,stack:[],lang:null,hist:HIST,ids:['mint','bank','fern','non
 renderVals() {
 const start=this.props.start||'signin';
 let S=this.state;
-if(start==='saved'&&!S.screen)S={...S,screen:'log',fresh:['bench'],hist:[{d:28,items:[{x:'bench',s:[10,12,13]},...HIST[0].items]},...HIST.slice(1)],toast:{a:'New PR Bench press 13',b:'You passed Fern. Now #3 among friends.'}};
+if(start==='saved'&&!S.screen)S={...S,screen:'log',fresh:['bench'],hist:[{d:28,items:[{x:'bench',s:[10,12,13],k:[50,55,60]},...HIST[0].items]},...HIST.slice(1)],toast:{a:'New PR Bench press 13',b:'You passed Fern. Now #3 among friends.'}};
 const FIRST={code:'signin',gym:'ladder',scan:'add',event:'post',newspost:'post',newsclasses:'post',whey:'post',pizza:'post',photosheet:'profile',photo:'profile'};
 const photo=S.photo!==undefined?S.photo:(['signin','profile','photosheet'].includes(start)?null:PIC.beam);
 const face=(name,pic)=>({pic:pic||'',hasPic:!!pic,noPic:!pic,ini:name[0]});
@@ -94,7 +99,7 @@ const back=()=>{const st=S.stack.slice();const p=st.pop()||HOMEOF[screen]||'home
 // numbers
 const tot=d=>sum(d.items.map(i=>sum(i.s)));
 const calc=hist=>{const by={...EARLY};hist.forEach(d=>{by[d.d]=tot(d);});let wk=0;for(let i=22;i<=28;i++)wk+=by[i]||0;
- const pr={};for(const k in PR)pr[k]={r:PR[k][0],d:PR[k][1]};hist.forEach(d=>d.items.forEach(i=>{const m=Math.max(...i.s);if(m>pr[i.x].r)pr[i.x]={r:m,d:d.d};}));return{by,wk,pr};};
+ const pr={};for(const k in PR)pr[k]={r:PR[k][0],d:PR[k][1],k:PR[k][2]};hist.forEach(d=>d.items.forEach(i=>i.s.forEach((r,j)=>{const k=i.k&&i.k[j];if(score(r,k)>score(pr[i.x].r,pr[i.x].k))pr[i.x]={r,k,d:d.d};})));return{by,wk,pr};};
 const N=calc(S.hist);
 const people=(wk,sc)=>{const a=S.ids.map(id=>({id,name:FR[id].name,reps:FR[id].reps}));if(sc==='gym'){GYM.forEach(g=>a.push({name:g[0],reps:g[1]}));if(!S.ids.includes('jane'))a.push({name:'Jane',reps:FR.jane.reps});['mint','bank','fern','non'].forEach(id=>{if(!S.ids.includes(id))a.push({name:FR[id].name,reps:FR[id].reps});});}a.push({me:1,name:t.you,reps:wk});return a.sort((x,y)=>y.reps-x.reps);};
 const list=people(N.wk,scope), my=list.findIndex(p=>p.me), top=list[0].reps, above=list[my-1];
@@ -106,22 +111,25 @@ const evs=POSTS.filter(p=>p.ev);
 const fr=id=>{const f=FR[id];return{...face(f.name,PIC[id]),name:f.name,doing:f.now?xn(f.now):'',ago:f.ago?(L?f.ago+' นาทีที่แล้ว':f.ago+' min ago'):'',last:f.last?f.last[L]:'',open:openFriend(id)};};
 // set logger
 const demo=start==='sets'&&!S.sets;
-const cx=S.x||'bench', sets=S.sets||[10,12,13], act=demo?2:(S.act||0), editing=S.edit||null;
-const base=calc(editing?S.hist.map(d=>d.d===editing.d?{...d,items:d.items.filter((_,i)=>i!==editing.i)}:d):S.hist).pr[cx].r;
-const put=(s,a)=>set({x:cx,sets:s,act:a,confirm:null});
-const isPR=sets[act]>base;
+const best=p=>p.k?p.k+'\u00a0'+t.kg+'\u00a0×\u00a0'+p.r:p.r+'\u00a0'+t.reps;
+const one=(r,k)=>k?k+'×'+r:r;
+const cx=S.x||'bench', lift=!!LIFT[cx], kgs=lift?(S.kg||[50,55,60]):null, sets=S.sets||[10,12,13], act=demo?2:(S.act||0), editing=S.edit||null;
+const base=calc(editing?S.hist.map(d=>d.d===editing.d?{...d,items:d.items.filter((_,i)=>i!==editing.i)}:d):S.hist).pr[cx];
+const put=(s,a,k)=>set({x:cx,sets:s,kg:k||kgs,act:a,confirm:null});
+const beats=(r,j)=>score(r,kgs&&kgs[j])>score(base.r,base.k);
+const isPR=beats(sets[act],act);
 const save=()=>{let h=S.hist.map(d=>({...d,items:d.items.slice()}));
- if(editing)h.find(d=>d.d===editing.d).items[editing.i]={x:cx,s:sets};
- else{let d=h.find(q=>q.d===28);if(!d){d={d:28,items:[]};h=[d,...h];}d.items.unshift({x:cx,s:sets});}
+ if(editing)h.find(d=>d.d===editing.d).items[editing.i]={x:cx,s:sets,k:kgs};
+ else{let d=h.find(q=>q.d===28);if(!d){d={d:28,items:[]};h=[d,...h];}d.items.unshift({x:cx,s:sets,k:kgs});}
  const M=calc(h),b=people(N.wk,'friends').findIndex(p=>p.me),after=people(M.wk,'friends'),a=after.findIndex(p=>p.me);
- const pr=M.pr[cx].r>base&&Math.max(...sets)>base;
- const A=pr?t.newPR+' '+xn(cx)+' '+M.pr[cx].r+'\u00a0'+t.reps:(L?'บันทึกแล้ว':'Saved');
+ const pr=sets.some(beats);
+ const A=pr?t.newPR+' '+xn(cx)+' '+best(M.pr[cx]):(L?'บันทึกแล้ว':'Saved');
  const B=a<b?(L?'แซง '+after[a+1].name+' แล้ว ตอนนี้อันดับ '+(a+1)+' ในกลุ่มเพื่อน':'You passed '+after[a+1].name+'. Now #'+(a+1)+' among friends.'):(editing?'':(L?'เพื่อนๆ รู้แล้วว่าคุณอยู่ที่ยิม':'Your friends know you are at the gym.'));
  set({hist:h,screen:'log',stack:[],sets:null,x:null,act:0,edit:null,confirm:null,toast:{a:A,b:B},fresh:pr?[...S.fresh,cx]:S.fresh});};
 const pickPhoto=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const rd=new FileReader();
  rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),n=Math.min(im.width,im.height);c.width=c.height=400;c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,400,400);
  set({photo:c.toDataURL('image/jpeg',.85),sheet:false,toast:{a:L?'เปลี่ยนรูปแล้ว':'Looking good',b:L?'เพื่อนจะเห็นรูปนี้บนหน้าอันดับ':'Your picture now shows on the ladder board.'}});};im.onerror=()=>set({sheet:false,toast:{a:L?'เปิดรูปนี้ไม่ได้':'Can’t open that file',b:L?'ลองเลือกรูปอื่น':'Try another picture.'}});im.src=rd.result;};rd.readAsDataURL(file);};
-const removeSet=()=>{if(sets.length>1){const s=sets.filter((_,i)=>i!==act);put(s,Math.min(act,s.length-1));return;}
+const removeSet=()=>{if(sets.length>1){const s=sets.filter((_,i)=>i!==act);put(s,Math.min(act,s.length-1),kgs&&kgs.filter((_,i)=>i!==act));return;}
  if(!editing){back();return;}
  const h=S.hist.map(d=>d.d===editing.d?{...d,items:d.items.filter((_,i)=>i!==editing.i)}:d).filter(d=>d.items.length);
  set({hist:h,screen:'log',stack:[],sets:null,x:null,edit:null,toast:{a:L?'ลบแล้ว':'Deleted',b:xn(cx)}});};
@@ -149,19 +157,20 @@ inGym:S.ids.filter(i=>FR[i].now).map(fr),others:S.ids.filter(i=>!FR[i].now).map(
 langs:[pill(!!L,'ไทย',()=>set({lang:'th'})),pill(!L,'English',()=>set({lang:'en'}))],
 signOut:()=>set({screen:'signin',step:'phone',stack:[],confirm:null}),
 askDelete:()=>S.confirm==='del'?set({screen:'signin',step:'phone',stack:[],confirm:null}):set({confirm:'del'}),deleteLabel:S.confirm==='del'?t.delSure:t.del,
-days:S.hist.map(d=>({n:d.d,color:d.d===28?Y:W,wd:d.d===28?(L?'วันนี้':'Today'):wd(d.d),total:tot(d)+' '+t.reps,items:d.items.map((i,k)=>({name:xn(i.x),aria:xn(i.x)+' '+i.s.join(', '),sets:i.s,open:()=>go('sets',{x:i.x,sets:i.s.slice(),act:0,edit:{d:d.d,i:k}})}))})),
-exercises:Object.keys(X).map(k=>({name:xn(k),pr:N.pr[k].r,pick:()=>go('sets',{x:k,sets:[10],act:0,edit:null})})),
-cur:{name:xn(cx),reps:sets[act],setLabel:(L?'จำนวนครั้ง เซต ':'Reps in set ')+(act+1),isPR,notPR:!isPR,prText:(L?'PR ของคุณ ':'Your PR ')+base+' '+t.reps,sets:sets.map((r,i)=>({r,on:i===act,aria:(L?'เซต ':'Set ')+(i+1)+', '+r,bg:i===act?Y:C2,fg:i===act?K:W,pick:()=>put(sets,i)}))},
+days:S.hist.map(d=>({n:d.d,color:d.d===28?Y:W,wd:d.d===28?(L?'วันนี้':'Today'):wd(d.d),total:tot(d)+' '+t.reps,items:d.items.map((i,k)=>({name:xn(i.x),unit:i.k?t.kgReps:t.reps,aria:xn(i.x)+', '+(i.k?t.kgReps:t.reps)+': '+i.s.map((r,j)=>one(r,i.k&&i.k[j])).join(', '),sets:i.s.map((r,j)=>one(r,i.k&&i.k[j])),open:()=>go('sets',{x:i.x,sets:i.s.slice(),kg:i.k?i.k.slice():null,act:0,edit:{d:d.d,i:k}})}))})),
+exercises:Object.keys(X).map(k=>({name:xn(k),pr:best(N.pr[k]),pick:()=>go('sets',{x:k,sets:[LIFT[k]?10:Math.min(10,N.pr[k].r-1)],kg:LIFT[k]?[LIFT[k]]:null,act:0,edit:null})})),
+cur:{name:xn(cx),reps:sets[act],kg:kgs&&kgs[act],lift,body:!lift,setLabel:(lift?(L?'เซต ':'Set '):(L?'จำนวนครั้ง เซต ':'Reps in set '))+(act+1),isPR,notPR:!isPR,prText:(L?'PR ของคุณ ':'Your PR ')+best(base),sets:sets.map((r,i)=>({r:one(r,kgs&&kgs[i]),f:lift?'20px':'26px',on:i===act,aria:(L?'เซต ':'Set ')+(i+1)+', '+one(r,kgs&&kgs[i])+' '+(lift?t.kgReps:t.reps),bg:i===act?Y:C2,fg:i===act?K:W,pick:()=>put(sets,i)}))},
 minus:()=>put(sets.map((r,i)=>i===act?Math.max(1,r-1):r),act),plus:()=>put(sets.map((r,i)=>i===act?Math.min(99,r+1):r),act),
-addSet:()=>put([...sets,sets[sets.length-1]],sets.length),save,removeSet,removeLabel:sets.length>1?t.removeSet:t.delLog,
-today:{total:tot(td),items:td.items.map(i=>({name:xn(i.x),sets:i.s.slice(0,4)}))},
+lessKg:()=>put(sets,act,kgs.map((k,i)=>i===act?Math.max(2.5,k-2.5):k)),moreKg:()=>put(sets,act,kgs.map((k,i)=>i===act?Math.min(300,k+2.5):k)),
+addSet:()=>put([...sets,sets[sets.length-1]],sets.length,kgs&&[...kgs,kgs[kgs.length-1]]),save,removeSet,removeLabel:sets.length>1?t.removeSet:t.delLog,
+today:{total:tot(td),items:td.items.map(i=>({name:xn(i.x),unit:i.k?t.kgReps:t.reps,sets:i.s.slice(0,4).map((r,j)=>one(r,i.k&&i.k[j]))}))},
 week:{total:N.wk,days:weekD.map(d=>{const v=N.by[d]||0;return{label:v||'',wd:wd(d),h:v?Math.round(24+76*v/mx)+'px':'6px',bg:!v?C2:d===28?Y:'#D69A22'};})},
 month:{days:gd.length,cells,text:L?'รวม '+sum(gd.map(k=>N.by[k]))+' ครั้งในเดือนธันวาคม':sum(gd.map(k=>N.by[k]))+' reps in December'},
-prs:Object.keys(X).map(k=>({r:N.pr[k].r,name:xn(k),date:dm(N.pr[k].d),bg:S.fresh.includes(k)?Y:C1,fg:S.fresh.includes(k)?K:W})),
+prs:Object.keys(X).map(k=>({r:N.pr[k].k||N.pr[k].r,unit:LIFT[k]?t.kg:t.reps,sub:N.pr[k].k?N.pr[k].r+' '+t.reps+', ':'',name:xn(k),date:dm(N.pr[k].d),bg:S.fresh.includes(k)?Y:C1,fg:S.fresh.includes(k)?K:W})),
 scopes:[pill(scope==='friends',t.friends,()=>set({scope:'friends'})),pill(scope==='gym',t.gym,()=>set({scope:'gym'}))],
 rank:{n:my+1,text:above?(L?'อีก '+gap+' ครั้ง แซง '+above.name:gap+' reps to pass '+above.name):(L?'คุณอยู่อันดับหนึ่ง':'You are on top')},
 rungs:list.map((p,i)=>({...face(p.me?'Beam':p.name,p.me?photo:PIC[p.name.toLowerCase()]),n:i+1,name:p.name,reps:p.reps,w:Math.round(52+48*p.reps/top)+'%',bg:p.me?Y:C2,fg:p.me?K:W,rankColor:p.me?Y:G,open:p.me?()=>tab('progress'):p.id?openFriend(p.id):()=>{}})),
-vs:{me:N.wk,them:f.reps,name:f.name,rows:[cmp(t.gymDaysCap,weekD.filter(d=>N.by[d]).length,f.days),...Object.keys(f.pr).map(k=>cmp('PR '+xn(k)+' ('+t.reps+')',N.pr[k].r,f.pr[k]))]},
+vs:{me:N.wk,them:f.reps,name:f.name,rows:[cmp(t.gymDaysCap,weekD.filter(d=>N.by[d]).length,f.days),...Object.keys(f.pr).map(k=>cmp('PR '+xn(k)+' ('+(LIFT[k]?t.kg:t.reps)+')',N.pr[k].k||N.pr[k].r,f.pr[k]))]},
 askRemove:()=>S.confirm==='rm'?set({ids:S.ids.filter(i=>i!==fid),screen:'friends',stack:[],confirm:null,toast:{a:L?'ลบเพื่อนแล้ว':'Friend removed',b:f.name}}):set({confirm:'rm'}),removeFriendLabel:S.confirm==='rm'?t.removeSure:t.remove,
 qrMine:qr==='mine',qrScan:qr==='scan',qrTabs:[pill(qr==='mine',t.myCode,()=>set({qr:'mine'})),pill(qr==='scan',t.scan,()=>set({qr:'scan'}))],
 scan:()=>set({ids:S.ids.includes('jane')?S.ids:[...S.ids,'jane'],screen:'friends',stack:[],toast:{a:L?'เพิ่ม Jane แล้ว':'Jane added',b:L?'ตอนนี้เห็นผลของกันและกันได้แล้ว':'You can now see each other’s progress.'}}),

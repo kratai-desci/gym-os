@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The One Fitness Rongpo live event screen demo</title>
+<meta name="description" content="Demo of a live pull-up contest screen for a gym's TV. All names and numbers are samples.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" type="image/png" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,800;1,900&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0B0B0C;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+a:focus-visible{outline:4px solid #fff}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<template id="view"><div style="width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;position:relative;background:#0B0B0C;color:#fff;font-family:'Kanit',sans-serif">
+<div style="position:absolute;left:0;top:0;width:980px;height:1080px;background:#FFDE00;clip-path:polygon(0 0,100% 0,calc(100% - 200px) 100%,0 100%)"></div>
+<div style="position:absolute;left:72px;top:60px;width:760px;height:960px;color:#0B0B0C;display:flex;flex-direction:column">
+<img src="../img/logo-on-accent.png" alt="The One Fitness Rongpo logo" style="width:330px;display:block">
+<div style="position:absolute;left:400px;top:0;width:360px;height:360px;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);background:#0B0B0C"><img src="{{pic}}" alt="{{up}}" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end"><div style="font-size:40px;font-weight:600;line-height:1.3">Now up</div><div style="font-style:italic;font-weight:900;text-transform:uppercase;font-size:130px;line-height:1.1">{{up}}</div>
+<div style="display:flex;align-items:flex-end;gap:24px"><span style="font-style:italic;font-weight:900;text-transform:uppercase;font-size:440px;line-height:.9;padding-right:22px">{{count}}</span><span style="font-style:italic;font-weight:900;text-transform:uppercase;font-size:70px;line-height:1.3">reps</span></div>
+<div style="margin-top:34px;align-self:flex-start;background:#0B0B0C;color:#fff;clip-path:polygon(24px 0,100% 0,calc(100% - 24px) 100%,0 100%);padding:14px 56px;font-size:40px;font-weight:600;line-height:1.4">{{chase}}</div></div></div>
+<div style="position:absolute;left:1020px;right:72px;top:60px;bottom:78px;display:flex;flex-direction:column">
+<h1 style="margin:0;font-style:italic;font-weight:900;text-transform:uppercase;font-size:76px;line-height:1.1">Monthly <span style="white-space:nowrap">pull-up</span> contest</h1>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;padding-top:22px;margin-left:-60px"><sc-for list="{{rows}}" as="r"><div style="display:flex;align-items:center;gap:24px"><span style="width:60px;text-align:right;font-style:italic;font-weight:900;text-transform:uppercase;font-size:48px;color:#B7B5AC">{{r.n}}</span><img src="{{r.pic}}" alt="" style="flex:none;display:block;width:94px;height:78px;object-fit:cover;object-position:50% 25%;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%);margin:0 -26px 0 -8px"><div style="flex:1"><div style="width:{{r.w}};height:74px;box-sizing:border-box;padding:0 48px;background:{{r.bg}};color:{{r.fg}};clip-path:polygon(24px 0,100% 0,calc(100% - 24px) 100%,0 100%);display:flex;align-items:center;justify-content:space-between"><span style="font-size:40px;font-weight:600">{{r.name}}</span><span style="font-style:italic;font-weight:900;text-transform:uppercase;font-size:56px">{{r.reps}}</span></div></div></div></sc-for></div>
+<div style="font-size:36px;margin-left:-100px"><span style="color:#B7B5AC">Up next</span> <b style="font-weight:600;padding-left:12px">{{nextUp}}</b></div></div>
+<div style="position:absolute;left:800px;right:0;bottom:0;height:46px;background:#fff;color:#0B0B0C;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;gap:36px;font-size:26px;font-weight:600"><span>Demo. Not an official The One Fitness Rongpo screen.</span><span>People made with AI.</span></div>
+</div></template>
+<script src="../preact.js"></script>
+<script src="../view.js"></script>
+<script>
+class DCLogic { props = {}; setState(o) { this.state = {...this.state, ...o}; paint(); } }
+const PIC = Object.fromEntries(['Golf','Ploy','Arm','Jane','Mint','Bank','Non','Beam'].map(n => [n, '../img/' + n.toLowerCase() + '.jpg']));
+// Sample people and reps: START has finished, LINE is still to go.
+const START=[['Golf',21],['Ploy',17],['Mint',15],['Bank',14],['Jane',12],['Non',9]];
+const LINE=[['Arm',18],['Beam',16]];
+class Component extends DCLogic {
+state={i:0,c:12,hold:0};
+componentDidMount(){this.mq=window.matchMedia('(prefers-reduced-motion: reduce)');this.sync=()=>{clearInterval(this.tm);if(!this.mq.matches)this.tm=setInterval(()=>this.tick(),1100);};this.mq.addEventListener('change',this.sync);this.sync();}
+tick(){const {i,c,hold}=this.state;if(c<LINE[i][1]){this.setState({c:c+1});return;}if(hold<3){this.setState({hold:hold+1});return;}this.setState(i+1<LINE.length?{i:i+1,c:0,hold:0}:{i:0,c:0,hold:0});}
+renderVals(){
+const {i,c,hold}=this.state,fin=c>=LINE[i][1]&&hold>0;
+const list=[...START,...LINE.slice(0,i+(fin?1:0))].map(p=>({name:p[0],reps:p[1]})).sort((a,b)=>b.reps-a.reps);
+const above=list.filter(p=>p.reps>=c&&p.name!==LINE[i][0]);const t=above[above.length-1];
+const place=list.findIndex(p=>p.name===LINE[i][0])+1;
+return {up:LINE[i][0],pic:PIC[LINE[i][0]],count:c,chase:fin?'Finishes #'+place:t?(t.reps-c+1)+' more to beat '+t.name:'In the lead',
+rows:list.map((p,k)=>{const me=p.name===LINE[i][0];return{n:k+1,name:p.name,reps:p.reps,pic:PIC[p.name],w:Math.round(45+55*p.reps/list[0].reps)+'%',bg:me?'#FFDE00':'#2D2D29',fg:me?'#0B0B0C':'#FFFFFF'};}),
+nextUp:LINE.slice(i+1).map(p=>p[0]).join(', ')||'Last one'};
+}
+}
+const app = new Component(), root = document.getElementById('view').content, stage = document.getElementById('stage');
+function paint() { render(kids(root, app.renderVals()), stage); }
+// The screen is drawn at 1920 x 1080 and scaled to fit any display.
+const fit = () => { stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)}) translate(-50%,-50%)`; };
+addEventListener('resize', fit);
+// Click anywhere to go full screen, and again to leave.
+stage.addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {});
+});
+fit(); paint(); app.componentDidMount();
+</script>
+</body>
+</html>
